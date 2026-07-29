@@ -1341,34 +1341,122 @@ mark.hl {
   font-weight: 700;
 }
 
-/* ── Responsive ── */
+/* ══════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════ */
+
+/* ── Tablet (≤ 900px) ── */
 @media (max-width: 900px) {
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .goals-grid { grid-template-columns: repeat(2, 1fr); }
-  .product-row { flex-direction: column; }
+
+  /* Layout */
+  .section { padding: 64px 0; }
+  .hero { padding: 72px 0 64px; }
+
+  /* Overview */
+  .stats-grid       { grid-template-columns: repeat(2, 1fr); }
+  .goals-grid       { grid-template-columns: repeat(2, 1fr); }
+  .product-row      { flex-direction: column; gap: 20px; }
   .product-features { flex: none; width: 100%; }
-  .renewal-grid { grid-template-columns: 1fr; }
-  .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Renewal */
+  .renewal-grid    { grid-template-columns: 1fr; }
+  .pillars-grid    { grid-template-columns: repeat(2, 1fr); }
   .priority-banner { flex-direction: column; gap: 16px; padding: 28px; }
-  .sig-stat-grid { grid-template-columns: repeat(2, 1fr); }
-  .sig-region-card { flex-direction: column; }
-  .sig-region-left { width: 100%; flex-direction: row; align-items: center; border-right: none; border-bottom: 1px solid var(--border); }
-  .sig-region-wins { grid-template-columns: 1fr; }
+
+  /* Digital Demand */
+  .acv-summary        { flex-direction: column; align-items: flex-start; gap: 20px; padding: 28px; }
+  .acv-note           { flex: none; }
+  .dd-section         { padding: 28px 28px; }
+  .dd-section-header  { flex-direction: column; gap: 10px; }
+  .dd-acv-range       { text-align: left; }
+
+  /* Signature Success */
+  .sig-stat-grid      { grid-template-columns: repeat(2, 1fr); }
+  .sig-region-card    { flex-direction: column; }
+  .sig-region-left    { width: 100%; flex-direction: row; align-items: center;
+                        gap: 16px; border-right: none;
+                        border-bottom: 1px solid var(--border); }
+  /* Keep 2-col wins on tablet — full width available */
+  .sig-region-wins    { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* ── Mobile (≤ 600px) ── */
 @media (max-width: 600px) {
-  .sig-stat-grid { grid-template-columns: repeat(2, 1fr); }
-  .sig-stat-num { font-size: 2.8rem; }
-  .sig-region-wins { grid-template-columns: 1fr; }
-  .sig-region-left { flex-direction: column; align-items: flex-start; }
-}
 
-@media (max-width: 600px) {
-  .nav-tabs .nav-tab { padding: 7px 10px; font-size: 0.8rem; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .goals-grid { grid-template-columns: 1fr; }
-  .pillars-grid { grid-template-columns: 1fr; }
-  .form-row { flex-direction: column; }
+  /* Nav — scrollable tab strip */
+  .nav-inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 0 0;
+    align-items: flex-start;
+  }
+  .nav-brand  { padding: 4px 20px 10px; }
+  .nav-tabs {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 16px 10px;
+    gap: 4px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab { white-space: nowrap; font-size: 0.82rem; padding: 7px 13px; }
+
+  /* Layout */
+  .section    { padding: 48px 0; }
+  .hero       { padding: 56px 0 48px; }
+  .hero-sub   { font-size: 1rem; margin-bottom: 24px; }
+  .hero-ctas  { flex-direction: column; align-items: center; }
+  .section-header { margin-bottom: 36px; }
+
+  /* Overview */
+  .stats-grid     { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .goals-grid     { grid-template-columns: 1fr; }
+  .pillars-grid   { grid-template-columns: 1fr; }
+  .goal-card      { padding: 24px 20px; }
+
+  /* Products */
+  .product-row    { padding: 24px 20px; }
+
+  /* Renewal */
+  .renewal-card   { padding: 24px 20px; }
+  .priority-banner { padding: 24px 20px; }
+
+  /* Digital Demand */
+  .acv-summary         { padding: 24px 20px; }
+  .acv-summary-values  { flex-direction: column; gap: 10px; }
+  .acv-divider         { display: none; }
+  .dd-section          { padding: 24px 20px; }
+  .dd-market-grid      { gap: 10px; }
+  .dd-market-card      { min-width: 120px; padding: 16px 12px; }
+
+  /* ACV table */
+  .acv-table th, .acv-table td { padding: 12px 14px; font-size: 0.82rem; }
+
+  /* SELA */
+  .sela-phase-header  { padding: 12px 16px; gap: 10px; }
+  .sela-task          { padding: 10px 14px; }
+  .sela-milestone     { padding: 12px 14px; }
+  .sela-phase-dates   { display: none; }
+
+  /* Exec SIC */
+  .sic-table th, .sic-table td { padding: 14px 14px; font-size: 0.88rem; }
+
+  /* Signature Success hero */
+  .sig-impact-hero    { padding: 48px 0 0; }
+  .sig-impact-sub     { font-size: 0.95rem; margin-bottom: 40px; }
+  .sig-stat-grid      { grid-template-columns: repeat(2, 1fr); }
+  .sig-stat-box       { padding: 28px 16px 24px; }
+  .sig-stat-num       { font-size: 2.6rem; }
+  .sig-stat-label     { font-size: 0.68rem; }
+
+  /* Signature Success regions */
+  .sig-region-left    { flex-direction: column; align-items: flex-start;
+                        padding: 24px 20px; gap: 10px; }
+  .sig-region-right   { padding: 20px; }
+  .sig-region-wins    { grid-template-columns: 1fr; gap: 12px; }
+  .sig-win            { padding: 16px; }
+
+  /* Footer */
   .footer-inner { flex-direction: column; gap: 8px; text-align: center; }
-  .sic-table th, .sic-table td { padding: 16px; }
 }
