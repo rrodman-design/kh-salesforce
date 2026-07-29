@@ -1,0 +1,12 @@
+{
+  "name": "kraft-heinz-salesforce",
+  "version": "1.0.0",
+  "description": "Kraft Heinz x Salesforce internal site",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

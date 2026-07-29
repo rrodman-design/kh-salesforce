@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kraft Heinz Org Chart</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --kh-red:   #c8102e;
+      --kh-gold:  #f0a500;
+      --sf-blue:  #0070d2;
+      --sf-dark:  #032d60;
+      --border:   #e2e8f0;
+      --bg:       #ffffff;
+      --bg-alt:   #f8fafc;
+      --text:     #1e293b;
+      --muted:    #64748b;
+      --radius:   8px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-alt);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    .page-header {
+      background: var(--sf-dark);
+      color: white;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 3px solid var(--kh-red);
+    }
+    .page-header .logo-kh {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: white;
+    }
+    .page-header .logo-kh span { color: var(--kh-gold); }
+    .page-header h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: white;
+    }
+    .page-header .divider {
+      width: 1px;
+      height: 28px;
+      background: rgba(255,255,255,0.25);
+    }
+    .internal-badge {
+      background: var(--kh-gold);
+      color: #1a1a1a;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      margin-left: auto;
+    }
+
+    /* ── Main content ── */
+    .main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    .page-intro {
+      margin-bottom: 28px;
+    }
+    .page-intro h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--sf-dark);
+      margin-bottom: 6px;
+    }
+    .page-intro p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── Search ── */
+    .org-search-wrap { margin-bottom: 24px; }
+    .org-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      max-width: 420px;
+      transition: border-color 0.15s;
+    }
+    .org-search-box:focus-within { border-color: var(--sf-blue); }
+    .org-search-icon { font-size: 1rem; }
+    .org-search-input {
+      border: none;
+      outline: none;
+      font-size: 0.9rem;
+      flex: 1;
+      color: var(--text);
+      background: transparent;
+    }
+    .org-search-clear {
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 0 2px;
+    }
+    .org-search-status {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-height: 18px;
+    }
+
+    /* ── Collapsible tree ── */
+    .ctree { user-select: none; }
+
+    .ct-item { margin-bottom: 2px; }
+
+    .ct-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      background: white;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .ct-row:hover { background: #f1f5f9; }
+
+    .ct-children {
+      margin-left: 28px;
+      margin-top: 2px;
+      border-left: 2px solid #e2e8f0;
+      padding-left: 10px;
+    }
+    .ct-item:not(.open) > .ct-children { display: none; }
+
+    .ct-toggle {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: white;
+      font-size: 0.7rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s;
+    }
+    .ct-toggle:hover { background: #e2e8f0; }
+
+    .ct-avatar {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: var(--muted);
+    }
+
+    .ct-info { flex: 1; min-width: 0; }
+    .ct-name  { display: block; font-weight: 600; font-size: 0.88rem; color: var(--text); }
+    .ct-title { display: block; font-size: 0.78rem; color: var(--muted); }
+    .ct-meta  { display: block; font-size: 0.72rem; color: #94a3b8; }
+
+    /* Level colours */
+    .ct-row.level-0 { border: 2px solid var(--sf-dark); background: var(--sf-dark); color: white; }
+    .ct-row.level-0:hover { background: #0a3d7a; }
+    .ct-row.level-0 .ct-title,
+    .ct-row.level-0 .ct-meta  { color: rgba(255,255,255,0.7); }
+    .ct-row.level-0 .ct-name  { color: white; }
+
+    .ct-row.level-1 { border-left: 3px solid var(--kh-red); }
+    .ct-row.level-2 { border-left: 3px solid var(--sf-blue); }
+    .ct-row.level-3 { border-left: 3px solid #6b21a8; }
+    .ct-row.level-4 { border-left: 2px solid var(--border); }
+    .ct-row.level-5 { border-left: 2px solid #e2e8f0; background: var(--bg-alt); }
+    .ct-row.level-6 { border-left: 2px solid #cbd5e1; background: #f8fafc; font-size: 0.82rem; }
+
+    .ct-row.level-0 .ct-toggle { border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.8); }
+
+    /* Avatar colours by role */
+    .av-ceo     { background: var(--sf-dark); color: white; width: 40px; height: 40px; font-size: 0.85rem; }
+    .av-supply  { background: var(--kh-red);  color: white; }
+    .av-finance { background: #1d4ed8;         color: white; }
+    .av-it      { background: #6b21a8;         color: white; }
+    .av-sm      { background: #0369a1;         color: white; font-size: 0.68rem; }
+    .av-xs      { background: #e2e8f0;         color: var(--muted); font-size: 0.65rem; }
+
+    .ct-row.highlighted { background: #fef9ee; border-left-color: var(--kh-gold); }
+
+    .ct-more { color: var(--muted); font-style: italic; font-size: 0.8rem; padding: 4px 12px; border: none; background: none; cursor: default; }
+    .ct-more:hover { background: none; }
+
+    /* ── Search state ── */
+    mark.hl { background: #fef08a; border-radius: 2px; padding: 0 1px; font-style: normal; }
+
+    .ctree.searching .ct-row { opacity: 0.25; transition: opacity 0.1s; }
+    .ctree.searching .ct-row.search-match,
+    .ctree.searching .ct-row.search-ancestor { opacity: 1; }
+    .ctree.searching .ct-row.search-match { background: #f0fdf4; border-color: #86efac; }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <div class="logo-kh">KRAFT<span>HEINZ</span></div>
+    <div class="divider"></div>
+    <h1>Org Chart</h1>
+    <span class="internal-badge">Internal</span>
+  </header>
+
+  <main class="main">
+    <div class="page-intro">
+      <h2>Kraft Heinz Leadership</h2>
+      <p>Key leadership mapped for SIC engagement planning. Source: Microsoft Teams. Expand nodes with ▸ to explore.</p>
+    </div>
+
+    <!-- Search bar -->
+    <div class="org-search-wrap">
+      <div class="org-search-box">
+        <span class="org-search-icon">🔍</span>
+        <input type="text" id="orgSearch" class="org-search-input" placeholder="Search by name or title…" autocomplete="off" />
+        <button id="orgSearchClear" class="org-search-clear" style="display:none">✕</button>
+      </div>
+      <div id="orgSearchStatus" class="org-search-status"></div>
+    </div>
+
+    <div class="ctree" id="ctree">
+
+      <!-- Steve Cahillane -->
+      <div class="ct-item open" data-has-children="true">
+        <div class="ct-row level-0">
+          <button class="ct-toggle">▾</button>
+          <div class="ct-avatar av-ceo">CS</div>
+          <div class="ct-info">
+            <span class="ct-name">Steve Cahillane</span>
+            <span class="ct-title">CEO, Kraft Heinz</span>
+            <span class="ct-meta">48,576 reports</span>
+          </div>
+        </div>
+        <div class="ct-children">
+
+          <!-- Janelle Aydin -->
+          <div class="ct-item open" data-has-children="true">
+            <div class="ct-row level-1 highlighted">
+              <button class="ct-toggle">▾</button>
+              <div class="ct-avatar av-supply">JA</div>
+              <div class="ct-info">
+                <span class="ct-name">Janelle M. Aydin</span>
+                <span class="ct-title">Global Chief Supply Chain &amp; Procurement Officer</span>
+                <span class="ct-meta">xxWHQ Chairman's Office · Amsterdam · 19,903 reports · 26 direct</span>
+              </div>
+            </div>
+            <div class="ct-children">
+              <div class="ct-row level-2"><div class="ct-avatar av-sm">RB</div><div class="ct-info"><span class="ct-name">Radoslaw Baran</span><span class="ct-title">Global Head of FSQ Digital &amp; Automation</span><span class="ct-meta">Amsterdam</span></div></div>
+              <div class="ct-row level-2"><div class="ct-avatar av-sm">TB</div><div class="ct-info"><span class="ct-name">Thiago D. Bastos</span><span class="ct-title">Head of Supply Chain – Meat &amp; Chilled</span><span class="ct-meta">Employee's Home – National · 5,596 reports</span></div></div>
+              <div class="ct-row level-2"><div class="ct-avatar av-sm">ThB</div><div class="ct-info"><span class="ct-name">Thomas Becker</span><span class="ct-title">VP, Global Procurement Strategic Programs</span><span class="ct-meta">Amsterdam</span></div></div>
+              <div class="ct-row level-2"><div class="ct-avatar av-sm">AB</div><div class="ct-info"><span class="ct-name">Amabily Bidoia Benine</span><span class="ct-title">Sr. Executive Assistant</span><span class="ct-meta">Amsterdam</span></div></div>
+              <div class="ct-row level-2"><div class="ct-avatar av-sm">JBo</div><div class="ct-info"><span class="ct-name">Jason Bonisoli</span><span class="ct-title">Head of EHS</span><span class="ct-meta">Chicago / Aon Center · 15 reports</span></div></div>
+              <div class="ct-row level-2"><div class="ct-avatar av-sm">GC</div><div class="ct-info"><span class="ct-name">Geoffrey Crankshaw</span><span class="ct-title">Global Category Head, Indirects – Tech</span><span class="ct-meta">Chicago / Aon Center · 10 reports</span></div></div>
+              <div class="ct-row level-2 ct-more"><em>+ 20 more direct reports not shown</em></div>
+            </div>
+          </div>
+
+          <!-- Andre Maciel -->
+          <div class="ct-item open" data-has-children="true">
+            <div class="ct-row level-1">
+              <button class="ct-toggle">▾</button>
+              <div class="ct-avatar av-finance">AM</div>
+              <div class="ct-info">
+                <span class="ct-name">Andre Maciel</span>
+                <span class="ct-title">EVP &amp; Global Chief Financial Officer</span>
+                <span class="ct-meta">xxWHQ Chairman's Office · 9,436 reports</span>
+              </div>
+            </div>
+            <div class="ct-children">
+
+              <!-- Corrado Azzarita -->
+              <div class="ct-item open" data-has-children="true">
+                <div class="ct-row level-2">
+                  <button class="ct-toggle">▾</button>
+                  <div class="ct-avatar av-it">CA</div>
+                  <div class="ct-info">
+                    <span class="ct-name">Corrado Azzarita</span>
+                    <span class="ct-title">Global Chief Information Officer</span>
+                    <span class="ct-meta">GL_WHQ CFO's Office · 5,195 reports</span>
+                  </div>
+                </div>
+                <div class="ct-children">
+
+                  <!-- Andy Burke -->
+                  <div class="ct-item open" data-has-children="true">
+                    <div class="ct-row level-3">
+                      <button class="ct-toggle">▾</button>
+                      <div class="ct-avatar av-sm">AnB</div>
+                      <div class="ct-info">
+                        <span class="ct-name">Andy Burke</span>
+                        <span class="ct-title">Head of IT Functional Capabilities</span>
+                        <span class="ct-meta">Information Technology · Chicago · 847 reports · 11 direct</span>
+                      </div>
+                    </div>
+                    <div class="ct-children">
+                      <div class="ct-row level-4"><div class="ct-avatar av-xs">RBa</div><div class="ct-info"><span class="ct-name">Rion Barry</span><span class="ct-title">Group Lead, IT – Payroll &amp; Timekeeping</span><span class="ct-meta">Dublin · 17 reports</span></div></div>
+                      <div class="ct-row level-4"><div class="ct-avatar av-xs">RL</div><div class="ct-info"><span class="ct-name">Rebecca Lee</span><span class="ct-title">Head of IT Procurement &amp; Corporate</span><span class="ct-meta">Pittsburgh/PPG · 34 reports</span></div></div>
+                      <div class="ct-row level-4"><div class="ct-avatar av-xs">AM2</div><div class="ct-info"><span class="ct-name">Angela Morris</span><span class="ct-title">Head of IT Manufacturing Capabilities</span><span class="ct-meta">Employee's Home – National · 73 reports</span></div></div>
+                      <div class="ct-row level-4"><div class="ct-avatar av-xs">PN</div><div class="ct-info"><span class="ct-name">Prasad Naidu</span><span class="ct-title">Platform Lead, IT – Talent Management</span><span class="ct-meta">Glenview R&amp;D Center · 30 reports</span></div></div>
+                      <div class="ct-row level-4"><div class="ct-avatar av-xs">AS</div><div class="ct-info"><span class="ct-name">Ankur Sharma</span><span class="ct-title">Head of IT Growth &amp; R&amp;D Capabilities</span><span class="ct-meta">Toronto – Queen's Quay · 284 reports</span></div></div>
+                      <div class="ct-row level-4"><div class="ct-avatar av-xs">KS</div><div class="ct-info"><span class="ct-name">Keri Steele</span><span class="ct-title">Head of IT Supply Chain Planning</span><span class="ct-meta">Chicago / Aon Center · 261 reports</span></div></div>
+
+                      <!-- Jaclynn M. Webb -->
+                      <div class="ct-item open" data-has-children="true">
+                        <div class="ct-row level-4">
+                          <button class="ct-toggle">▾</button>
+                          <div class="ct-avatar av-xs">JW</div>
+                          <div class="ct-info">
+                            <span class="ct-name">Jaclynn M. Webb</span>
+                            <span class="ct-title">Head of IT Global Commercial Capabilities</span>
+                            <span class="ct-meta">IT – Functional Capabilities · Chicago / Aon Center · 147 reports · 4 direct</span>
+                          </div>
+                        </div>
+                        <div class="ct-children">
+
+                          <!-- Gunturu, Ramesh -->
+                          <div class="ct-item" data-has-children="true">
+                            <div class="ct-row level-5">
+                              <button class="ct-toggle">▸</button>
+                              <div class="ct-avatar av-xs">GR</div>
+                              <div class="ct-info">
+                                <span class="ct-name">Ramesh Gunturu</span>
+                                <span class="ct-title">Associate Director, IT – Commercial Finance &amp; RGM Capabilities</span>
+                                <span class="ct-meta">IT, Commercial Capabilities · Chicago / Aon Center · 24 reports · 23 direct</span>
+                              </div>
+                            </div>
+                            <div class="ct-children" style="display:none">
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">AC</div><div class="ct-info"><span class="ct-name">Chandra S. Anumalla (Contractor)</span><span class="ct-title">Full Stack Engineer</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">AA</div><div class="ct-info"><span class="ct-name">Amandeep S. Arora (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">Pune</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">NC</div><div class="ct-info"><span class="ct-name">Naga Chilukuri</span><span class="ct-title">Senior Manager, IT – Compass Products</span><span class="ct-meta">Employee's Home – National</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">AlC</div><div class="ct-info"><span class="ct-name">Alok J. Cornelio (Contractor)</span><span class="ct-title">Full Stack Engineer</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">BD</div><div class="ct-info"><span class="ct-name">Bhupaludu Damineni (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">MG</div><div class="ct-info"><span class="ct-name">MUKESH R. GUJJU (Contractor)</span><span class="ct-title">Full Stack Engineer</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">VG</div><div class="ct-info"><span class="ct-name">Vikas Gupta (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">IND 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">JH</div><div class="ct-info"><span class="ct-name">Joshua J. Heffers</span><span class="ct-title">Manager, IT – Commercial Capabilities</span><span class="ct-meta">Chicago / Aon Center</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">VK</div><div class="ct-info"><span class="ct-name">Vijay Katta (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">MSa</div><div class="ct-info"><span class="ct-name">Sathish Manchikatla (Admin) (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">MSb</div><div class="ct-info"><span class="ct-name">Sathish Manchikatla (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">RM</div><div class="ct-info"><span class="ct-name">Rohan Mendonca (Contractor)</span><span class="ct-title">Global Contingent Worker – Infosys</span><span class="ct-meta">Chicago / Aon Center</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">HP</div><div class="ct-info"><span class="ct-name">Harith Pachakkil (Contractor)</span><span class="ct-title">Full Stack Lead</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">SP</div><div class="ct-info"><span class="ct-name">Shrabani Patra (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">AnP</div><div class="ct-info"><span class="ct-name">Anuradha Penubadi (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">MS</div><div class="ct-info"><span class="ct-name">Mini Sankaranarayanan</span><span class="ct-title">Manager, IT – Software Engineer</span><span class="ct-meta">Mumbai – KHIPL Office</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">May</div><div class="ct-info"><span class="ct-name">Mayur Satpute (Contractor)</span><span class="ct-title">Full Stack Engineer</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">SwS</div><div class="ct-info"><span class="ct-name">Swetha Sharma (Contractor)</span><span class="ct-title">Global Contingent Worker – Centific</span><span class="ct-meta">Chicago / Aon Center</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">ArS</div><div class="ct-info"><span class="ct-name">Arshdeep Singh</span><span class="ct-title">Senior Manager, IT – Product Owner</span><span class="ct-meta">Toronto – Queen's Quay · 1 direct</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">BhS</div><div class="ct-info"><span class="ct-name">Bhupathi Siva (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">NK</div><div class="ct-info"><span class="ct-name">Nishant K. Thakkar (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">ST</div><div class="ct-info"><span class="ct-name">Sreeharsha Thota (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                            </div>
+                          </div>
+
+                          <!-- Kashyap, Nayan -->
+                          <div class="ct-row level-5"><div class="ct-avatar av-xs">KN</div><div class="ct-info"><span class="ct-name">Nayan Kashyap</span><span class="ct-title">Group Lead, IT – DevOps – Commercial</span><span class="ct-meta">Glenview R&amp;D Center · 37 reports</span></div></div>
+
+                          <!-- Ko, Valerie -->
+                          <div class="ct-row level-5"><div class="ct-avatar av-xs">VK2</div><div class="ct-info"><span class="ct-name">Valerie Ko</span><span class="ct-title">Business Analyst – IT</span><span class="ct-meta">London – The Shard</span></div></div>
+
+                          <!-- Zimbler, Alyson -->
+                          <div class="ct-item" data-has-children="true">
+                            <div class="ct-row level-5">
+                              <button class="ct-toggle">▸</button>
+                              <div class="ct-avatar av-xs">AZ</div>
+                              <div class="ct-info">
+                                <span class="ct-name">Alyson Zimbler</span>
+                                <span class="ct-title">Associate Director, IT – Omni Channel Capabilities</span>
+                                <span class="ct-meta">IT, Commercial Capabilities · Chicago / Aon Center · 82 reports · 34 direct</span>
+                              </div>
+                            </div>
+                            <div class="ct-children" style="display:none">
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">GAA</div><div class="ct-info"><span class="ct-name">Geovani Arce Abraham (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">Mexico City – Antara Tower A</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">ApA</div><div class="ct-info"><span class="ct-name">Aparna Alapati (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">MA</div><div class="ct-info"><span class="ct-name">Michele Argentino (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">ITA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">SoB</div><div class="ct-info"><span class="ct-name">Soham Bagchi (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">Mumbai – KHIPL Office</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">ShB</div><div class="ct-info"><span class="ct-name">Shanmukha Ballada (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">TC</div><div class="ct-info"><span class="ct-name">Tanvi Chatterjee (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">CAN 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">JeC</div><div class="ct-info"><span class="ct-name">Jessica Cheek (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">PC</div><div class="ct-info"><span class="ct-name">Ponnamma Chonamada (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">Toronto</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">SuD</div><div class="ct-info"><span class="ct-name">Suneet Dashora (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">DhD</div><div class="ct-info"><span class="ct-name">Dharminder Dhiman (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">WG</div><div class="ct-info"><span class="ct-name">William Gee</span><span class="ct-title">Manager, IT – Product Owner</span><span class="ct-meta">Chicago / Aon Center · 37 reports</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">MaG</div><div class="ct-info"><span class="ct-name">Mahesh George (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">CAN 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">AJ</div><div class="ct-info"><span class="ct-name">Anthony Jackson (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">Seven Hills · 1 direct</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">AkJ</div><div class="ct-info"><span class="ct-name">Akshay Jaiswal (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">Mumbai – KHIPL Office</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">RaK</div><div class="ct-info"><span class="ct-name">Rachana Kamath (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">Mumbai – KHIPL Office</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">GoK</div><div class="ct-info"><span class="ct-name">Gowri Krishnan (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">CAN 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">SK2</div><div class="ct-info"><span class="ct-name">Sofia Kuzyanova</span><span class="ct-title">Manager, IT – Product Management</span><span class="ct-meta">Moscow Office · 1 direct</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">JoL</div><div class="ct-info"><span class="ct-name">Jose Lopez (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">RoM</div><div class="ct-info"><span class="ct-name">Robin Meadows (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">OM</div><div class="ct-info"><span class="ct-name">Omar Moniem (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">PoM</div><div class="ct-info"><span class="ct-name">Poulami Mukherjee (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">Mumbai – KHIPL Office</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">KuN</div><div class="ct-info"><span class="ct-name">Kunwar Nabeel (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">IND 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">AtP</div><div class="ct-info"><span class="ct-name">Athulya Palanadan (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">Mumbai – KHIPL Office</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">AnuP</div><div class="ct-info"><span class="ct-name">Anukriti Pareek (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">IND 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">AbR</div><div class="ct-info"><span class="ct-name">Abhishek Raj (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">AsR</div><div class="ct-info"><span class="ct-name">Ashish Rathod (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">Amsterdam</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">PuR</div><div class="ct-info"><span class="ct-name">Puja Rathod (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">Mumbai – KHIPL Office</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">ArSa</div><div class="ct-info"><span class="ct-name">Archit Saini (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">Employee's Home – Geo</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">SwSh</div><div class="ct-info"><span class="ct-name">Swati Sharma (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">IND 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">SuK</div><div class="ct-info"><span class="ct-name">Sunil Kumar Swargam (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">Chicago / Aon Center</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">DaT</div><div class="ct-info"><span class="ct-name">Dave Theriault (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">CAN 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">JoT</div><div class="ct-info"><span class="ct-name">Joey Tran</span><span class="ct-title">Sr Product Manager IT – Salesforce Integration</span><span class="ct-meta">Chicago / Aon Center · 9 reports</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">SaZ</div><div class="ct-info"><span class="ct-name">Sam Ziegel (Contractor)</span><span class="ct-title">Global Contingent Worker</span><span class="ct-meta">USA 3rd Party – Remote</span></div></div>
+                              <div class="ct-row level-6"><div class="ct-avatar av-xs">VS</div><div class="ct-info"><span class="ct-name">virtualstorewalk</span><span class="ct-title">—</span><span class="ct-meta">—</span></div></div>
+                            </div>
+                          </div>
+
+                        </div>
+                      </div><!-- /Jaclynn Webb -->
+                    </div>
+                  </div><!-- /Andy Burke -->
+
+                  <!-- Chris Burgoyne -->
+                  <div class="ct-item open" data-has-children="true">
+                    <div class="ct-row level-3">
+                      <button class="ct-toggle">▾</button>
+                      <div class="ct-avatar av-sm">CB</div>
+                      <div class="ct-info">
+                        <span class="ct-name">Chris Burgoyne</span>
+                        <span class="ct-title">VP – Head of IT Technical Capabilities &amp; International</span>
+                        <span class="ct-meta">Information Technology · 1,054 reports</span>
+                      </div>
+                    </div>
+                    <div class="ct-children">
+
+                      <!-- Jorge Balestra -->
+                      <div class="ct-item open" data-has-children="true">
+                        <div class="ct-row level-4">
+                          <button class="ct-toggle">▾</button>
+                          <div class="ct-avatar av-xs">JB</div>
+                          <div class="ct-info">
+                            <span class="ct-name">Jorge J. Balestra</span>
+                            <span class="ct-title">Head of IT Enterprise Architecture</span>
+                            <span class="ct-meta">IT – Technical Capabilities · Glenview · 44 reports · 9 direct</span>
+                          </div>
+                        </div>
+                        <div class="ct-children">
+                          <div class="ct-row level-5"><div class="ct-avatar av-xs">EG</div><div class="ct-info"><span class="ct-name">Eswar Ganesan</span><span class="ct-title">Principal Architect, ERP Platform</span><span class="ct-meta">Amsterdam</span></div></div>
+                          <div class="ct-row level-5"><div class="ct-avatar av-xs">RG</div><div class="ct-info"><span class="ct-name">Randy Gunzburger</span><span class="ct-title">Head of IT Enterprise Architecture – T…</span><span class="ct-meta">Pittsburgh/PPG · 8 reports</span></div></div>
+                          <div class="ct-row level-5"><div class="ct-avatar av-xs">SM</div><div class="ct-info"><span class="ct-name">Sanjeev Monga</span><span class="ct-title">Head of IT Enterprise Architecture – E…</span><span class="ct-meta">Glenview R&amp;D Center</span></div></div>
+                          <div class="ct-row level-5"><div class="ct-avatar av-xs">JP</div><div class="ct-info"><span class="ct-name">Janke Pluijgers</span><span class="ct-title">Staff Architect – Architecture Capabilities</span><span class="ct-meta">Amsterdam · 14 reports</span></div></div>
+                          <div class="ct-row level-5"><div class="ct-avatar av-xs">KSi</div><div class="ct-info"><span class="ct-name">Kathryn Simmons</span><span class="ct-title">Principal Architect, Digital Platforms</span><span class="ct-meta">Amsterdam</span></div></div>
+                          <div class="ct-row level-5"><div class="ct-avatar av-xs">SV</div><div class="ct-info"><span class="ct-name">Scott Vargas</span><span class="ct-title">Head of IT Enterprise Architecture</span><span class="ct-meta">Chicago / Aon Center · 12 reports</span></div></div>
+                          <div class="ct-row level-5"><div class="ct-avatar av-xs">FZ</div><div class="ct-info"><span class="ct-name">Florentin Zlatea</span><span class="ct-title">Head of IT Enterprise Architecture – S…</span><span class="ct-meta">Chicago / Aon Center</span></div></div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div><!-- /Chris Burgoyne -->
+
+                  <!-- Oliver Ganschar -->
+                  <div class="ct-item open" data-has-children="true">
+                    <div class="ct-row level-3">
+                      <button class="ct-toggle">▾</button>
+                      <div class="ct-avatar av-sm">OG</div>
+                      <div class="ct-info">
+                        <span class="ct-name">Oliver Ganschar</span>
+                        <span class="ct-title">VP, Data, AI &amp; Digital Innovation</span>
+                        <span class="ct-meta">Information Technology · Chicago · 652 reports · 8 direct</span>
+                      </div>
+                    </div>
+                    <div class="ct-children">
+                      <div class="ct-row level-4"><div class="ct-avatar av-xs">BC</div><div class="ct-info"><span class="ct-name">Bryan Chavez</span><span class="ct-title">Head of IT Data Engineering</span><span class="ct-meta">Chicago · 185 reports</span></div></div>
+                      <div class="ct-row level-4"><div class="ct-avatar av-xs">IC</div><div class="ct-info"><span class="ct-name">Iustina Craciun</span><span class="ct-title">Assoc. Director, Data Stewardship</span><span class="ct-meta">Chicago · 24 reports</span></div></div>
+                      <div class="ct-row level-4"><div class="ct-avatar av-xs">TG</div><div class="ct-info"><span class="ct-name">Tim Gaertner</span><span class="ct-title">Head of Analytics Products</span><span class="ct-meta">Chicago · 119 reports</span></div></div>
+                      <div class="ct-row level-4"><div class="ct-avatar av-xs">AL</div><div class="ct-info"><span class="ct-name">Andrew Lindsay</span><span class="ct-title">Head of Digital Product Mgmt.</span><span class="ct-meta">Chicago · 51 reports</span></div></div>
+                      <div class="ct-row level-4"><div class="ct-avatar av-xs">JR</div><div class="ct-info"><span class="ct-name">Jyoti Radhu</span><span class="ct-title">Director, Data, AI &amp; Digital Innovation</span><span class="ct-meta">Ahmedabad · 85 reports</span></div></div>
+                      <div class="ct-row level-4"><div class="ct-avatar av-xs">SSh</div><div class="ct-info"><span class="ct-name">Sameerullah Sheriff</span><span class="ct-title">Group Lead, Product Engineering</span><span class="ct-meta">Chicago</span></div></div>
+                    </div>
+                  </div><!-- /Oliver Ganschar -->
+
+                </div>
+              </div><!-- /Corrado -->
+
+            </div>
+          </div><!-- /Andre Maciel -->
+
+        </div>
+      </div><!-- /Steve Cahillane -->
+
+    </div><!-- /ctree -->
+  </main>
+
+  <script>
+    // ── Collapse / expand ──────────────────────────────────────────────
+    document.querySelectorAll('.ct-toggle').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const item = btn.closest('.ct-item');
+        const open = item.classList.toggle('open');
+        btn.textContent = open ? '▾' : '▸';
+        const children = item.querySelector(':scope > .ct-children');
+        if (children) children.style.display = open ? '' : 'none';
+      });
+    });
+
+    // ── Live search ────────────────────────────────────────────────────
+    const ctree  = document.getElementById('ctree');
+    const input  = document.getElementById('orgSearch');
+    const clear  = document.getElementById('orgSearchClear');
+    const status = document.getElementById('orgSearchStatus');
+
+    function stripMarks(el) {
+      el.querySelectorAll('mark.hl').forEach(m => {
+        m.replaceWith(document.createTextNode(m.textContent));
+      });
+    }
+
+    function highlight(el, term) {
+      el.childNodes.forEach(node => {
+        if (node.nodeType !== 3) return;
+        const idx = node.textContent.toLowerCase().indexOf(term);
+        if (idx === -1) return;
+        const before = document.createTextNode(node.textContent.slice(0, idx));
+        const mark   = document.createElement('mark');
+        mark.className = 'hl';
+        mark.textContent = node.textContent.slice(idx, idx + term.length);
+        const after  = document.createTextNode(node.textContent.slice(idx + term.length));
+        node.replaceWith(before, mark, after);
+      });
+    }
+
+    input.addEventListener('input', () => {
+      const raw  = input.value.trim();
+      const term = raw.toLowerCase();
+      clear.style.display = raw ? '' : 'none';
+
+      // Reset state
+      document.querySelectorAll('#ctree .ct-name, #ctree .ct-title').forEach(stripMarks);
+      document.querySelectorAll('#ctree .ct-row').forEach(r => {
+        r.classList.remove('search-match', 'search-ancestor');
+      });
+      document.querySelectorAll('#ctree .ct-item').forEach(item => {
+        item.classList.remove('open');
+        const ch = item.querySelector(':scope > .ct-children');
+        if (ch) ch.style.display = 'none';
+        const tog = item.querySelector(':scope > .ct-row > .ct-toggle');
+        if (tog) tog.textContent = '▸';
+      });
+      ctree.classList.remove('searching');
+      status.textContent = '';
+
+      if (!term) {
+        // Restore defaults: open level-0 and level-1 items
+        document.querySelectorAll('#ctree .ct-item').forEach(item => {
+          const row = item.querySelector(':scope > .ct-row');
+          if (!row) return;
+          const isTopLevel = row.classList.contains('level-0') || row.classList.contains('level-1');
+          if (isTopLevel) {
+            item.classList.add('open');
+            const ch = item.querySelector(':scope > .ct-children');
+            if (ch) ch.style.display = '';
+            const tog = item.querySelector(':scope > .ct-row > .ct-toggle');
+            if (tog) tog.textContent = '▾';
+          }
+        });
+        return;
+      }
+
+      ctree.classList.add('searching');
+      let matchCount = 0;
+
+      document.querySelectorAll('#ctree .ct-row').forEach(row => {
+        const nameEl  = row.querySelector('.ct-name');
+        const titleEl = row.querySelector('.ct-title');
+        if (!nameEl) return;
+        const nameText  = nameEl.textContent.toLowerCase();
+        const titleText = titleEl ? titleEl.textContent.toLowerCase() : '';
+        if (nameText.includes(term) || titleText.includes(term)) {
+          row.classList.add('search-match');
+          matchCount++;
+          highlight(nameEl, term);
+          if (titleEl) highlight(titleEl, term);
+
+          // Walk up ancestors
+          let el = row.parentElement;
+          while (el && el !== ctree) {
+            if (el.classList.contains('ct-item')) {
+              el.classList.add('open');
+              const ch = el.querySelector(':scope > .ct-children');
+              if (ch) ch.style.display = '';
+              const tog = el.querySelector(':scope > .ct-row > .ct-toggle');
+              if (tog) tog.textContent = '▾';
+              const ar = el.querySelector(':scope > .ct-row');
+              if (ar) ar.classList.add('search-ancestor');
+            }
+            el = el.parentElement;
+          }
+        }
+      });
+
+      status.textContent = matchCount === 0
+        ? 'No results'
+        : `${matchCount} result${matchCount !== 1 ? 's' : ''}`;
+    });
+
+    clear.addEventListener('click', () => {
+      input.value = '';
+      input.dispatchEvent(new Event('input'));
+      input.focus();
+    });
+  </script>
+</body>
+</html>
