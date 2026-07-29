@@ -1162,6 +1162,150 @@ mark.hl {
   font-style: italic;
 }
 
+/* ── Signature Success ── */
+.hero-sig-success {
+  background: linear-gradient(135deg, #012a2a 0%, #065f5f 55%, #0d9488 100%);
+}
+
+.sig-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.sig-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  border-top: 4px solid transparent;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.sig-card:hover {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  transform: translateY(-4px);
+}
+
+.sig-na    { border-top-color: var(--sf-blue); }
+.sig-anz   { border-top-color: #0a7a52; }
+.sig-latam { border-top-color: var(--kh-gold); }
+.sig-khi   { border-top-color: #6b21a8; }
+
+.sig-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.sig-icon {
+  font-size: 2.4rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.sig-card-header h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-top: 6px;
+}
+
+.sig-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 100px;
+  margin-bottom: 6px;
+}
+.sig-badge-blue   { background: #e8f4ff; color: var(--sf-blue); }
+.sig-badge-green  { background: #e8faf3; color: #0a7a52; }
+.sig-badge-gold   { background: #fdf0e0; color: #a05b00; }
+.sig-badge-purple { background: #f0eaff; color: #6b21a8; }
+
+.sig-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.sig-list li {
+  padding: 14px 0 14px 28px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+.sig-list li:last-child { border-bottom: none; }
+
+.sig-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 15px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.sig-na    .sig-list li::before { color: var(--sf-blue); }
+.sig-anz   .sig-list li::before { color: #0a7a52; }
+.sig-latam .sig-list li::before { color: #a05b00; }
+.sig-khi   .sig-list li::before { color: #6b21a8; }
+
+.sig-list li strong {
+  display: block;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 3px;
+}
+
+.sig-list li em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sig-metrics {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+  padding-top: 20px;
+}
+
+.sig-metric {
+  flex: 1;
+  text-align: center;
+  padding: 0 8px;
+  border-right: 1px solid var(--border);
+}
+.sig-metric:last-child { border-right: none; }
+
+.sig-metric-num {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--sf-blue);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.sig-metric-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
 /* ── Responsive ── */
 @media (max-width: 900px) {
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1171,6 +1315,7 @@ mark.hl {
   .renewal-grid { grid-template-columns: 1fr; }
   .pillars-grid { grid-template-columns: repeat(2, 1fr); }
   .priority-banner { flex-direction: column; gap: 16px; padding: 28px; }
+  .sig-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
