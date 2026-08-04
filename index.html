@@ -1331,17 +1331,18 @@
           <div class="sig-health-card" id="sigHealthCard">
             <div class="sig-health-label">Partnership Health Score</div>
             <div class="sig-health-dial-wrap">
-              <svg class="sig-health-dial" viewBox="0 0 200 120" fill="none">
-                <!-- track -->
-                <path d="M 20 110 A 80 80 0 0 1 180 110" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round"/>
-                <!-- fill — 72% of 180° arc -->
-                <path id="healthArc" d="M 20 110 A 80 80 0 0 1 180 110" stroke="#f0a500" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+              <svg class="sig-health-dial" viewBox="0 0 200 180" fill="none">
+                <!-- track arc -->
+                <path d="M 20 140 A 80 80 0 0 1 180 140" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round"/>
+                <!-- fill arc -->
+                <path id="healthArc" d="M 20 140 A 80 80 0 0 1 180 140" stroke="#f0a500" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                <!-- score number -->
+                <text id="healthScore" x="100" y="122" text-anchor="middle" font-size="52" font-weight="900" fill="#f0a500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">0</text>
+                <!-- /100 label -->
+                <text x="100" y="148" text-anchor="middle" font-size="14" fill="rgba(255,255,255,0.4)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">out of 100</text>
+                <!-- grade label -->
+                <text id="healthGrade" x="100" y="170" text-anchor="middle" font-size="16" font-weight="700" fill="#f0a500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">—</text>
               </svg>
-              <div class="sig-health-score-wrap">
-                <span class="sig-health-score" id="healthScore">0</span>
-                <span class="sig-health-score-label">/ 100</span>
-              </div>
-              <div class="sig-health-grade" id="healthGrade">—</div>
             </div>
             <div class="sig-health-summary" id="healthSummary">Click any initiative below to drill in.</div>
             <button class="sig-health-btn" onclick="sigScrollTo('sig-initiatives')">See All Initiatives ↓</button>
@@ -1549,7 +1550,17 @@
         <div class="section-header">
           <p class="section-eyebrow">Joint Accountability</p>
           <h2>What We Need to Win</h2>
-          <p class="section-sub">Success is a two-way street. Here's what both sides need to do to hit our goals.</p>
+          <p class="section-sub">Everything on this page — every success story, every initiative, every win — is building toward one goal: bringing Data Cloud and Agentforce to AFH North America. Here's what it takes from both sides.</p>
+        </div>
+
+        <!-- BIG CTA BANNER -->
+        <div class="sig-north-star-banner">
+          <div class="sig-nsb-icon">🎯</div>
+          <div class="sig-nsb-body">
+            <div class="sig-nsb-label">The North Star Investment</div>
+            <h3>Data Cloud + Agentforce for AFH North America</h3>
+            <p>Consumer Care proved it works. ANZ and Brazil are building momentum. The logical next frontier is activating Data Cloud and Agentforce across AFH North America — unifying operator data, automating commercial workflows, and driving measurable growth. Everything we've done together is proof this works. Now is the time to go big.</p>
+          </div>
         </div>
 
         <div class="sig-needs-grid">
@@ -1559,24 +1570,24 @@
               <h3>Salesforce Commits To</h3>
             </div>
             <div class="sig-need-item">
-              <div class="sig-need-tag">Relationship</div>
-              <p>Facilitate NTT × Signature introduction and establish a recurring cadence to unlock NTT partnership value for KH.</p>
-            </div>
-            <div class="sig-need-item">
               <div class="sig-need-tag">Architecture</div>
-              <p>Deliver Golden Template Architecture Validation (Solution Design Review) for AFH B2B Portal — ensuring KH doesn't build on shaky foundations.</p>
+              <p>Deliver the AFH Golden Template Architecture Validation — a reusable B2B portal blueprint that makes every future deployment faster and cheaper.</p>
             </div>
             <div class="sig-need-item">
               <div class="sig-need-tag">AI Roadmap</div>
-              <p>Lead Consumer Care into Phase 2 of the AI roadmap — deploying Agentforce "Where to Buy" and "Recipe Help" autonomous bots.</p>
+              <p>Lead the Agentforce deployment for AFH North America — building on the Consumer Care playbook with autonomous agents for commercial workflows.</p>
+            </div>
+            <div class="sig-need-item">
+              <div class="sig-need-tag">Data Foundation</div>
+              <p>Architect the Data Cloud integration for AFH, unifying operator, trade, and commercial data into a 360° view that powers every Agentforce action.</p>
             </div>
             <div class="sig-need-item">
               <div class="sig-need-tag">Enablement</div>
-              <p>Deliver Salesforce Knowledge Implementation for AFH/B2B orgs and run ADX 201 / ASC004 training sessions.</p>
+              <p>Deliver Salesforce Knowledge Implementation and training (ADX 201, ASC004) so the AFH team can operate and scale independently.</p>
             </div>
             <div class="sig-need-item">
-              <div class="sig-need-tag">Success Stories</div>
-              <p>Lead and support documented success story creation — providing templates, guidance, and review for each BU.</p>
+              <div class="sig-need-tag">Proof Points</div>
+              <p>Document and present the Consumer Care, ANZ, and comparable customer success stories as the business case for AFH NA investment.</p>
             </div>
           </div>
 
@@ -1585,25 +1596,25 @@
               <span class="sig-needs-icon">🧀</span>
               <h3>Kraft Heinz Commits To</h3>
             </div>
+            <div class="sig-need-item sig-need-item-highlight">
+              <div class="sig-need-tag sig-need-tag-primary">🚀 The Big One</div>
+              <p><strong>Invest in Data Cloud + Agentforce for AFH North America.</strong> The results are in — $245K saved, 5× capacity, zero extra headcount. AFH is the next frontier and the opportunity to prove enterprise-wide AI value before the FY27 renewal.</p>
+            </div>
             <div class="sig-need-item">
               <div class="sig-need-tag">Governance</div>
-              <p>Fund the CoE Governance model and provide executive sponsorship to activate the global standard across all KH Salesforce orgs.</p>
+              <p>Fund the CoE Governance model so every Salesforce org at KH builds on the same foundation — enabling AFH NA to scale what works globally.</p>
             </div>
             <div class="sig-need-item">
-              <div class="sig-need-tag">Prioritization</div>
-              <p>Confirm Signature Success onboarding prioritization across all BUs — alignment on which orgs are next in queue and sequencing.</p>
+              <div class="sig-need-tag">Exec Sponsorship</div>
+              <p>Assign an executive sponsor for the AFH Data Cloud + Agentforce initiative with authority to greenlight investment and drive internal alignment.</p>
             </div>
             <div class="sig-need-item">
-              <div class="sig-need-tag">Operating Model</div>
-              <p>Provide input on the Operating Model framework so Signature can align its delivery motion to KH's internal ways of working.</p>
-            </div>
-            <div class="sig-need-item">
-              <div class="sig-need-tag">Brazil POC</div>
-              <p>Greenlight the PDF-to-Order Agentforce POC using the 250K idle credits already identified — activating fast time-to-value in LATAM.</p>
+              <div class="sig-need-tag">Data Access</div>
+              <p>Provide access to AFH operator, trade, and commercial data sets needed to build the unified Data Cloud profile that powers Agentforce.</p>
             </div>
             <div class="sig-need-item">
               <div class="sig-need-tag">Exec Cadence</div>
-              <p>Maintain monthly Steer Co and bi-weekly Signature cadences — keeping leadership visibility and momentum on the program.</p>
+              <p>Maintain monthly Steer Co and bi-weekly Signature cadences — keeping the AFH NA investment on leadership's radar through the FY27 renewal.</p>
             </div>
           </div>
         </div>
@@ -1843,26 +1854,32 @@
 
     // ── Health score dial animation ──
     function runHealthDial() {
-      const score = 58; // weighted average of initiative scores
+      const score = 73;
       const arc = document.getElementById('healthArc');
       const scoreEl = document.getElementById('healthScore');
       const gradeEl = document.getElementById('healthGrade');
       const summaryEl = document.getElementById('healthSummary');
-      const fullArc = 251.2; // full semicircle circumference
+      const fullArc = 251.3; // π × r(80) = semicircle arc length
       const duration = 1600;
       const start = performance.now();
+      // Reset
+      arc.style.strokeDashoffset = fullArc;
+      scoreEl.textContent = '0';
       function update(now) {
         const elapsed = now - start;
         const progress = Math.min(elapsed / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         const current = Math.floor(eased * score);
-        const offset = fullArc - (fullArc * eased * score / 100);
+        const offset = fullArc * (1 - (eased * score / 100));
         arc.style.strokeDashoffset = offset;
         scoreEl.textContent = current;
-        if (current < 40) { arc.style.stroke = '#e53935'; gradeEl.textContent = 'At Risk'; }
-        else if (current < 65) { arc.style.stroke = '#f0a500'; gradeEl.textContent = 'Building'; }
-        else if (current < 85) { arc.style.stroke = '#4caf50'; gradeEl.textContent = 'Strong'; }
-        else { arc.style.stroke = '#00bcd4'; gradeEl.textContent = 'Excellent'; }
+        const color = current < 40 ? '#e53935' : current < 65 ? '#f0a500' : current < 85 ? '#4caf50' : '#00bcd4';
+        arc.style.stroke = color;
+        scoreEl.setAttribute('fill', color);
+        if (current < 40) gradeEl.textContent = 'At Risk';
+        else if (current < 65) gradeEl.textContent = 'Building';
+        else if (current < 85) gradeEl.textContent = 'Strong';
+        else gradeEl.textContent = 'Excellent';
         if (progress < 1) requestAnimationFrame(update);
         else summaryEl.textContent = 'Consumer Care live. CoE funding is the key unlock. Click any initiative for details.';
       }

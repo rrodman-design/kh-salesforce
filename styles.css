@@ -1551,30 +1551,10 @@ mark.hl {
   margin-bottom: 8px;
 }
 .sig-health-dial-wrap {
-  position: relative;
   width: 200px;
-  margin: 0 auto 8px;
+  margin: 0 auto 4px;
 }
 .sig-health-dial { width: 100%; display: block; }
-.sig-health-score-wrap {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: baseline;
-  gap: 3px;
-}
-.sig-health-score {
-  font-size: 3rem;
-  font-weight: 900;
-  color: var(--kh-gold);
-  line-height: 1;
-}
-.sig-health-score-label {
-  font-size: 0.9rem;
-  color: rgba(255,255,255,0.4);
-}
 .sig-health-grade {
   font-size: 1.1rem;
   font-weight: 700;
@@ -1769,6 +1749,50 @@ mark.hl {
 
 /* ── What We Need to Win ── */
 .sig-win-section { background: white; }
+
+.sig-north-star-banner {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: linear-gradient(135deg, #012a4a, #01426e);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  color: white;
+}
+.sig-nsb-icon { font-size: 2rem; flex-shrink: 0; margin-top: 2px; }
+.sig-nsb-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--kh-gold);
+  margin-bottom: 6px;
+}
+.sig-north-star-banner h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.sig-north-star-banner p {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.sig-need-item-highlight {
+  background: linear-gradient(135deg, rgba(200,16,46,0.04), rgba(200,16,46,0.08));
+  border-left: 3px solid var(--kh-red) !important;
+}
+.sig-need-tag-primary {
+  background: var(--kh-red) !important;
+  color: white !important;
+  font-size: 0.65rem !important;
+}
+.sig-need-item-highlight p strong { color: var(--kh-red); }
 .sig-needs-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1795,6 +1819,7 @@ mark.hl {
 .sig-need-item {
   padding: 18px 24px;
   border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
 }
 .sig-need-item:last-child { border-bottom: none; }
 .sig-need-tag {
