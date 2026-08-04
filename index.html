@@ -1299,156 +1299,505 @@
   ══════════════════════════════════════ -->
   <div id="tab-signature-success" class="tab-panel">
 
-    <!-- IMPACT HERO -->
-    <section class="sig-impact-hero">
-      <div class="container">
-        <p class="sig-impact-eyebrow">✦ Signature Success · Global Impact ✦</p>
-        <h1 class="sig-impact-headline">We're Making You<br/>Successful.</h1>
-        <p class="sig-impact-sub">Proactive partnerships, technical health optimization, and strategic architecture — delivering real results across every corner of Kraft Heinz.</p>
+    <!-- ══ HERO: HEALTH SCORE + KEY STATS ══ -->
+    <section class="sig-hero-v2">
+      <div class="container sig-hero-inner">
+        <div class="sig-hero-left">
+          <p class="sig-hero-eyebrow">✦ Signature Success · FY27 Partnership Review ✦</p>
+          <h1 class="sig-hero-headline">We're Building<br/>Your Future.</h1>
+          <p class="sig-hero-sub">A dedicated global team, a joint business plan, and proactive delivery — every day, across every region of Kraft Heinz.</p>
+          <div class="sig-hero-stats">
+            <div class="sig-hstat">
+              <span class="sig-hstat-num" data-target="245" data-prefix="$" data-suffix="K">$0K</span>
+              <span class="sig-hstat-label">Est. Annual Savings<br/>(Consumer Care)</span>
+            </div>
+            <div class="sig-hstat">
+              <span class="sig-hstat-num" data-target="5" data-suffix="x">0x</span>
+              <span class="sig-hstat-label">Contact Center Scale<br/>800 → 4,000 daily</span>
+            </div>
+            <div class="sig-hstat">
+              <span class="sig-hstat-num" data-target="40" data-suffix="+">0+</span>
+              <span class="sig-hstat-label">Signature Engagements<br/>Delivered</span>
+            </div>
+            <div class="sig-hstat">
+              <span class="sig-hstat-num" data-target="5" data-suffix="">0</span>
+              <span class="sig-hstat-label">Global CSMs<br/>Dedicated to KH</span>
+            </div>
+          </div>
+        </div>
 
-        <!-- THE STATS -->
-        <div class="sig-stat-grid">
-          <div class="sig-stat-box">
-            <span class="sig-stat-num" data-target="250" data-suffix="+">0+</span>
-            <span class="sig-stat-label">Outdated API Endpoints<br/>Identified &amp; Addressed</span>
-          </div>
-          <div class="sig-stat-box">
-            <span class="sig-stat-num" data-target="50" data-suffix="+">0+</span>
-            <span class="sig-stat-label">Security Vulnerabilities<br/>Resolved</span>
-          </div>
-          <div class="sig-stat-box">
-            <span class="sig-stat-num" data-target="30" data-suffix="+">0+</span>
-            <span class="sig-stat-label">Performance Areas<br/>Improved</span>
-          </div>
-          <div class="sig-stat-box">
-            <span class="sig-stat-num" data-target="4" data-suffix="">0</span>
-            <span class="sig-stat-label">Global Regions<br/>Actively Supported</span>
+        <!-- HEALTH SCORE DIAL -->
+        <div class="sig-hero-right">
+          <div class="sig-health-card" id="sigHealthCard">
+            <div class="sig-health-label">Partnership Health Score</div>
+            <div class="sig-health-dial-wrap">
+              <svg class="sig-health-dial" viewBox="0 0 200 120" fill="none">
+                <!-- track -->
+                <path d="M 20 110 A 80 80 0 0 1 180 110" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round"/>
+                <!-- fill — 72% of 180° arc -->
+                <path id="healthArc" d="M 20 110 A 80 80 0 0 1 180 110" stroke="#f0a500" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+              </svg>
+              <div class="sig-health-score-wrap">
+                <span class="sig-health-score" id="healthScore">0</span>
+                <span class="sig-health-score-label">/ 100</span>
+              </div>
+              <div class="sig-health-grade" id="healthGrade">—</div>
+            </div>
+            <div class="sig-health-summary" id="healthSummary">Click any initiative below to drill in.</div>
+            <button class="sig-health-btn" onclick="sigScrollTo('sig-initiatives')">See All Initiatives ↓</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- REGIONAL BREAKDOWN -->
-    <section class="section sig-regions-section">
+    <!-- ══ JBP / NORTH STAR ══ -->
+    <section class="section sig-jbp-section" id="sig-jbp">
       <div class="container">
-
         <div class="section-header">
-          <p class="section-eyebrow">Regional Breakdown</p>
-          <h2>Every BU. Every Region. Every Win.</h2>
-          <p class="section-sub">Here's exactly what Signature Success has delivered across the Kraft Heinz ecosystem.</p>
+          <p class="section-eyebrow">Joint Business Plan · AFH Q2/Q3 FY27</p>
+          <h2>Our North Star</h2>
+          <p class="section-sub">The shared blueprint that aligns every Salesforce engagement to Kraft Heinz's Away From Home business goals. Owners: William Gee &amp; Lorilea Zabadal.</p>
         </div>
 
-        <div class="sig-region-list">
+        <div class="sig-jbp-grid">
+          <div class="sig-jbp-pillar">
+            <div class="sig-jbp-pillar-icon">🎯</div>
+            <h4>Goals</h4>
+            <ul>
+              <li>Enhance UX &amp; Scale Golden Template</li>
+              <li>Increase Sales via AI &amp; Loyalty</li>
+              <li>Improve Operational Efficiency</li>
+              <li>Prove Signature value enterprise-wide</li>
+              <li>Increase user adoption &amp; license utilization</li>
+            </ul>
+          </div>
+          <div class="sig-jbp-pillar">
+            <div class="sig-jbp-pillar-icon">🔧</div>
+            <h4>Objectives</h4>
+            <ul>
+              <li>Optimize Org Health with B2B Portal Solutions</li>
+              <li>Salesforce Lean In: AFH Org</li>
+              <li>Deepen operator relationships via Loyalty</li>
+              <li>Drive Operational Stability</li>
+              <li>Maximize Salesforce investment</li>
+            </ul>
+          </div>
+          <div class="sig-jbp-pillar">
+            <div class="sig-jbp-pillar-icon">📊</div>
+            <h4>Value Measures</h4>
+            <ul>
+              <li>↑ User Adoption Rate</li>
+              <li>↑ License Utilization Rate</li>
+              <li>↑ Operator Enrollment &amp; NPS</li>
+              <li>↓ Technical Debt</li>
+              <li>↓ IT Costs &amp; Deployment Cycles</li>
+            </ul>
+          </div>
+          <div class="sig-jbp-pillar">
+            <div class="sig-jbp-pillar-icon">🚀</div>
+            <h4>Action Plan</h4>
+            <ul>
+              <li>Expert Coaching (SF Knowledge)</li>
+              <li>Solution Design Review (Golden Template)</li>
+              <li>Salesforce Training (ADX 201, ASC004)</li>
+              <li>Org Health &amp; Security Maturity Assessments</li>
+              <li>Key Event Management (KEM)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- NA & AFH -->
-          <div class="sig-region-card sig-rna">
-            <div class="sig-region-left">
-              <div class="sig-region-icon">🛡️</div>
-              <div class="sig-region-badge-wrap">
-                <span class="sig-region-badge">NA &amp; AFH</span>
-                <h3>North America &amp;<br/>Away From Home</h3>
+    <!-- ══ INITIATIVES: INTERACTIVE PROGRESS TRACKER ══ -->
+    <section class="section sig-initiatives-section alt-bg" id="sig-initiatives">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Initiative Health Tracker</p>
+          <h2>Where We Stand. What's Next.</h2>
+          <p class="section-sub">Click any initiative to drill into status, gaps, and what both teams need to do to move forward.</p>
+        </div>
+
+        <div class="sig-init-grid">
+
+          <!-- B2B Commerce / AFH -->
+          <div class="sig-init-card" onclick="sigOpenModal('afh')" role="button" tabindex="0">
+            <div class="sig-init-header">
+              <div class="sig-init-icon">🛒</div>
+              <div class="sig-init-meta">
+                <span class="sig-init-label">AFH / B2B Commerce</span>
+                <h4>B2B Portal &amp; Golden Template</h4>
               </div>
+              <div class="sig-init-status sig-status-yellow">In Progress</div>
             </div>
-            <div class="sig-region-right">
-              <div class="sig-region-wins">
-                <div class="sig-win">
-                  <div class="sig-win-tag">Technical Health</div>
-                  <p>Annual Technical Health Review (ATHR) uncovered <strong>250+ outdated API endpoints</strong> and <strong>30+ performance improvements</strong> — giving KH a clear path to a faster, cleaner platform.</p>
-                </div>
-                <div class="sig-win">
-                  <div class="sig-win-tag">Security</div>
-                  <p>Platform Security Maturity Assessment (PSMA) identified and resolved <strong>50+ vulnerabilities</strong> in user/group configurations, establishing stricter policies org-wide.</p>
-                </div>
-                <div class="sig-win">
-                  <div class="sig-win-tag">Adoption</div>
-                  <p>Tailored training pathways and Release Readiness Enablement Sessions delivered across numerous roles — <strong>cutting dependency on external partners</strong>.</p>
-                </div>
-                <div class="sig-win">
-                  <div class="sig-win-tag">Architecture</div>
-                  <p>Solution Design and Architecture Reviews improved process automation and end-user experience across <strong>multiple KH Portal initiatives</strong>.</p>
-                </div>
+            <div class="sig-init-progress-wrap">
+              <div class="sig-init-progress-bar">
+                <div class="sig-init-progress-fill" style="width:55%" data-width="55"></div>
               </div>
+              <span class="sig-init-pct">55%</span>
+            </div>
+            <p class="sig-init-summary">Architecture validation underway. Golden Template design review scheduled. User adoption training in planning.</p>
+            <span class="sig-init-drill">Click to drill in →</span>
+          </div>
+
+          <!-- Consumer Care -->
+          <div class="sig-init-card sig-init-win" onclick="sigOpenModal('consumer')" role="button" tabindex="0">
+            <div class="sig-init-header">
+              <div class="sig-init-icon">🏆</div>
+              <div class="sig-init-meta">
+                <span class="sig-init-label">Consumer Care</span>
+                <h4>Service Cloud + Agentforce</h4>
+              </div>
+              <div class="sig-init-status sig-status-green">Live ✓</div>
+            </div>
+            <div class="sig-init-progress-wrap">
+              <div class="sig-init-progress-bar">
+                <div class="sig-init-progress-fill" style="width:80%" data-width="80"></div>
+              </div>
+              <span class="sig-init-pct">80%</span>
+            </div>
+            <p class="sig-init-summary">May 1 go-live complete. $245K savings realized. AI roadmap (Stabilize → Self-Service → Scale) in phase 1.</p>
+            <span class="sig-init-drill">Click to drill in →</span>
+          </div>
+
+          <!-- ANZ / TPM -->
+          <div class="sig-init-card" onclick="sigOpenModal('anz')" role="button" tabindex="0">
+            <div class="sig-init-header">
+              <div class="sig-init-icon">🌏</div>
+              <div class="sig-init-meta">
+                <span class="sig-init-label">ANZ</span>
+                <h4>TPM Onboarding &amp; Platform Health</h4>
+              </div>
+              <div class="sig-init-status sig-status-green">On Track</div>
+            </div>
+            <div class="sig-init-progress-wrap">
+              <div class="sig-init-progress-bar">
+                <div class="sig-init-progress-fill" style="width:70%" data-width="70"></div>
+              </div>
+              <span class="sig-init-pct">70%</span>
+            </div>
+            <p class="sig-init-summary">TPM onboarding complete. Proactive monitoring live. Success Path and release readiness established.</p>
+            <span class="sig-init-drill">Click to drill in →</span>
+          </div>
+
+          <!-- Brazil -->
+          <div class="sig-init-card" onclick="sigOpenModal('brazil')" role="button" tabindex="0">
+            <div class="sig-init-header">
+              <div class="sig-init-icon">🇧🇷</div>
+              <div class="sig-init-meta">
+                <span class="sig-init-label">LATAM · Brazil</span>
+                <h4>Agentforce POC &amp; Ops Roadmap</h4>
+              </div>
+              <div class="sig-init-status sig-status-yellow">In Progress</div>
+            </div>
+            <div class="sig-init-progress-wrap">
+              <div class="sig-init-progress-bar">
+                <div class="sig-init-progress-fill" style="width:45%" data-width="45"></div>
+              </div>
+              <span class="sig-init-pct">45%</span>
+            </div>
+            <p class="sig-init-summary">250K idle credits identified for PDF-to-Order POC. Strong meeting cadence established. JBP in progress.</p>
+            <span class="sig-init-drill">Click to drill in →</span>
+          </div>
+
+          <!-- Mexico -->
+          <div class="sig-init-card" onclick="sigOpenModal('mexico')" role="button" tabindex="0">
+            <div class="sig-init-header">
+              <div class="sig-init-icon">🇲🇽</div>
+              <div class="sig-init-meta">
+                <span class="sig-init-label">LATAM · Mexico</span>
+                <h4>GBS Hub &amp; AI North Star</h4>
+              </div>
+              <div class="sig-init-status sig-status-yellow">Early Stage</div>
+            </div>
+            <div class="sig-init-progress-wrap">
+              <div class="sig-init-progress-bar">
+                <div class="sig-init-progress-fill" style="width:30%" data-width="30"></div>
+              </div>
+              <span class="sig-init-pct">30%</span>
+            </div>
+            <p class="sig-init-summary">Signature onboarding launched April 27. 5-pillar AI North Star vision defined. GBS relationship stabilizing.</p>
+            <span class="sig-init-drill">Click to drill in →</span>
+          </div>
+
+          <!-- CoE / TPM -->
+          <div class="sig-init-card" onclick="sigOpenModal('coe')" role="button" tabindex="0">
+            <div class="sig-init-header">
+              <div class="sig-init-icon">🏛️</div>
+              <div class="sig-init-meta">
+                <span class="sig-init-label">Global</span>
+                <h4>Center of Excellence (CoE)</h4>
+              </div>
+              <div class="sig-init-status sig-status-red">Needs Action</div>
+            </div>
+            <div class="sig-init-progress-wrap">
+              <div class="sig-init-progress-bar">
+                <div class="sig-init-progress-fill" style="width:20%" data-width="20"></div>
+              </div>
+              <span class="sig-init-pct">20%</span>
+            </div>
+            <p class="sig-init-summary">Governance model defined but not yet funded. TPM CoE in-flight (Gina, funded). Beacon markets identified.</p>
+            <span class="sig-init-drill">Click to drill in →</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ WHAT WE NEED TO WIN ══ -->
+    <section class="section sig-win-section" id="sig-needs">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Joint Accountability</p>
+          <h2>What We Need to Win</h2>
+          <p class="section-sub">Success is a two-way street. Here's what both sides need to do to hit our goals.</p>
+        </div>
+
+        <div class="sig-needs-grid">
+          <div class="sig-needs-col sig-needs-sf">
+            <div class="sig-needs-col-header">
+              <span class="sig-needs-icon">☁️</span>
+              <h3>Salesforce Commits To</h3>
+            </div>
+            <div class="sig-need-item">
+              <div class="sig-need-tag">Relationship</div>
+              <p>Facilitate NTT × Signature introduction and establish a recurring cadence to unlock NTT partnership value for KH.</p>
+            </div>
+            <div class="sig-need-item">
+              <div class="sig-need-tag">Architecture</div>
+              <p>Deliver Golden Template Architecture Validation (Solution Design Review) for AFH B2B Portal — ensuring KH doesn't build on shaky foundations.</p>
+            </div>
+            <div class="sig-need-item">
+              <div class="sig-need-tag">AI Roadmap</div>
+              <p>Lead Consumer Care into Phase 2 of the AI roadmap — deploying Agentforce "Where to Buy" and "Recipe Help" autonomous bots.</p>
+            </div>
+            <div class="sig-need-item">
+              <div class="sig-need-tag">Enablement</div>
+              <p>Deliver Salesforce Knowledge Implementation for AFH/B2B orgs and run ADX 201 / ASC004 training sessions.</p>
+            </div>
+            <div class="sig-need-item">
+              <div class="sig-need-tag">Success Stories</div>
+              <p>Lead and support documented success story creation — providing templates, guidance, and review for each BU.</p>
             </div>
           </div>
 
-          <!-- ANZ -->
-          <div class="sig-region-card sig-ranz">
-            <div class="sig-region-left">
-              <div class="sig-region-icon">🌏</div>
-              <div class="sig-region-badge-wrap">
-                <span class="sig-region-badge">ANZ</span>
-                <h3>Australia &amp;<br/>New Zealand</h3>
-              </div>
+          <div class="sig-needs-col sig-needs-kh">
+            <div class="sig-needs-col-header">
+              <span class="sig-needs-icon">🧀</span>
+              <h3>Kraft Heinz Commits To</h3>
             </div>
-            <div class="sig-region-right">
-              <div class="sig-region-wins">
-                <div class="sig-win">
-                  <div class="sig-win-tag">Onboarding</div>
-                  <p>Signature Success onboarding kicked off with immediate <strong>"Success Paths" and Discovery sessions</strong> — fast-tracking time to value.</p>
+            <div class="sig-need-item">
+              <div class="sig-need-tag">Governance</div>
+              <p>Fund the CoE Governance model and provide executive sponsorship to activate the global standard across all KH Salesforce orgs.</p>
+            </div>
+            <div class="sig-need-item">
+              <div class="sig-need-tag">Prioritization</div>
+              <p>Confirm Signature Success onboarding prioritization across all BUs — alignment on which orgs are next in queue and sequencing.</p>
+            </div>
+            <div class="sig-need-item">
+              <div class="sig-need-tag">Operating Model</div>
+              <p>Provide input on the Operating Model framework so Signature can align its delivery motion to KH's internal ways of working.</p>
+            </div>
+            <div class="sig-need-item">
+              <div class="sig-need-tag">Brazil POC</div>
+              <p>Greenlight the PDF-to-Order Agentforce POC using the 250K idle credits already identified — activating fast time-to-value in LATAM.</p>
+            </div>
+            <div class="sig-need-item">
+              <div class="sig-need-tag">Exec Cadence</div>
+              <p>Maintain monthly Steer Co and bi-weekly Signature cadences — keeping leadership visibility and momentum on the program.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SUCCESS STORIES ══ -->
+    <section class="section sig-stories-section alt-bg" id="sig-stories">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Proof of Value</p>
+          <h2>Success Stories</h2>
+          <p class="section-sub">A real win we delivered at Kraft Heinz — and two comparable examples showing what Signature Success makes possible for companies planning what you're planning next.</p>
+        </div>
+
+        <!-- KH Real Story -->
+        <div class="sig-story-featured">
+          <div class="sig-story-badge-row">
+            <span class="sig-story-badge kh-badge">✓ Kraft Heinz Win</span>
+            <span class="sig-story-date">May 1, 2026 · Go-Live</span>
+          </div>
+          <div class="sig-story-featured-inner">
+            <div class="sig-story-left">
+              <h3>Scaling Contact Center Operations with Service Cloud + AI</h3>
+              <p class="sig-story-desc">Consumer Care went live on Service Cloud Voice, Amazon Connect CTI, Omni-Channel, and Experience Cloud simultaneously. Signature Success delivered the Architecture &amp; Solution Design Review ahead of cutover and built a joint AI roadmap for what comes next.</p>
+              <div class="sig-story-phase-track">
+                <div class="sig-story-phase active">
+                  <div class="sig-phase-dot"></div>
+                  <span>Stabilize</span>
                 </div>
-                <div class="sig-win">
-                  <div class="sig-win-tag">Proactive Ops</div>
-                  <p>Proactive Monitoring (ProM) and Key Event Management established to ensure <strong>continuous platform health</strong> across the region.</p>
+                <div class="sig-story-phase-line"></div>
+                <div class="sig-story-phase">
+                  <div class="sig-phase-dot"></div>
+                  <span>Self-Service</span>
                 </div>
-                <div class="sig-win">
-                  <div class="sig-win-tag">Release Readiness</div>
-                  <p>ANZ team integrated into <strong>specialized Summer '26 release readiness programs</strong> for smooth, disruption-free platform transitions.</p>
+                <div class="sig-story-phase-line"></div>
+                <div class="sig-story-phase">
+                  <div class="sig-phase-dot"></div>
+                  <span>Scale</span>
                 </div>
+              </div>
+              <p class="sig-story-phase-note">Currently in Phase 1 (Stabilize). Next: Agentforce "Where to Buy" + "Recipe Help" bots.</p>
+            </div>
+            <div class="sig-story-right">
+              <div class="sig-story-metric">
+                <span class="sig-metric-num">$245K</span>
+                <span class="sig-metric-label">Estimated Net Annual Savings</span>
+              </div>
+              <div class="sig-story-metric">
+                <span class="sig-metric-num">5×</span>
+                <span class="sig-metric-label">Interaction Capacity (800 → 4,000/day)</span>
+              </div>
+              <div class="sig-story-metric">
+                <span class="sig-metric-num">0</span>
+                <span class="sig-metric-label">Additional Hires Needed at Scale</span>
+              </div>
+              <div class="sig-story-tags">
+                <span>Service Cloud Voice</span>
+                <span>Amazon Connect</span>
+                <span>Omni-Channel</span>
+                <span>Agentforce</span>
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- LATAM -->
-          <div class="sig-region-card sig-rlatam">
-            <div class="sig-region-left">
-              <div class="sig-region-icon">🧭</div>
-              <div class="sig-region-badge-wrap">
-                <span class="sig-region-badge">LATAM</span>
-                <h3>Brazil &amp;<br/>Mexico</h3>
-              </div>
+        <!-- Example Stories Row -->
+        <div class="sig-example-label">
+          <span>What Signature Success Delivers for Comparable Companies — As You Plan Your Next Phase</span>
+        </div>
+
+        <div class="sig-example-grid">
+
+          <!-- Instacart: Critical Incidents -->
+          <div class="sig-example-card">
+            <div class="sig-example-header">
+              <span class="sig-example-badge">Industry: Food Delivery / Consumer Tech</span>
             </div>
-            <div class="sig-region-right">
-              <div class="sig-region-wins">
-                <div class="sig-win">
-                  <div class="sig-win-tag">Brazil</div>
-                  <p>Tracking a <strong>comprehensive operational roadmap day-by-day</strong> in partnership with the local Success team — driving continuous, compounding value at pace.</p>
-                </div>
-                <div class="sig-win">
-                  <div class="sig-win-tag">Mexico</div>
-                  <p>Delimex de Mexico S.A de C.V. org being prepared for its own <strong>Signature Onboarding motion</strong> — aligning with global Salesforce standards.</p>
-                </div>
-              </div>
+            <h4>12 Severity 1 Cases Resolved in 12 Weeks</h4>
+            <p>Signature Support resolved critical incidents including APEX limit breaches taking down 5,000 service agents, go-live disruptions, and a Data Cloud consumption anomaly — all with a 15-minute Sev 1 response SLA.</p>
+            <div class="sig-example-stats">
+              <div><strong>7 hrs</strong> to Sev 1 APEX resolution (same day)</div>
+              <div><strong>14 min</strong> to resolve picklist size increase</div>
+              <div><strong>30 days</strong> for consumption credits restored</div>
+            </div>
+            <p class="sig-example-relevance">Relevant for KH as Consumer Care and Brazil scale: proactive monitoring catches issues before they impact 4,000+ daily interactions.</p>
+          </div>
+
+          <!-- GMI: Platform Upgrade -->
+          <div class="sig-example-card">
+            <div class="sig-example-header">
+              <span class="sig-example-badge">Industry: Consumer Goods (GMI)</span>
+            </div>
+            <h4>Zero Downtime Upgrade + 38% Drop in Support Cases</h4>
+            <p>Signature Success guided a zero-downtime upgrade from version 2023 to 2025, delivered Annual Technical Health Reviews, and ran Architecture &amp; Server Security Reviews — driving a 38% year-over-year decrease in support cases.</p>
+            <div class="sig-example-stats">
+              <div><strong>38%</strong> YoY decrease in support cases</div>
+              <div><strong>Zero</strong> downtime during platform upgrade</div>
+              <div><strong>KEM</strong> for pre/post migration risk reduction</div>
+            </div>
+            <p class="sig-example-relevance">Directly applicable to KH's ATHR findings: 250+ outdated endpoints, 50+ security vulnerabilities. Signature's model turns those into resolved items.</p>
+          </div>
+
+          <!-- Australian Retailer: Innovation -->
+          <div class="sig-example-card">
+            <div class="sig-example-header">
+              <span class="sig-example-badge">Industry: Retail / Consumer Goods (ANZ)</span>
+            </div>
+            <h4>$383K Saved + 54% Faster Case Resolution</h4>
+            <p>An Australian retailer used Signature Success to eliminate 3rd-party dependencies, streamline business processes, and unlock new growth opportunities — directly paralleling KH ANZ's current trajectory.</p>
+            <div class="sig-example-stats">
+              <div><strong>$50K</strong> saved using Success Architects</div>
+              <div><strong>$333K</strong> saved through CSM resourcing</div>
+              <div><strong>54%</strong> reduction in case resolution time</div>
+            </div>
+            <p class="sig-example-relevance">KH ANZ is at the same stage this retailer was — proactive monitoring live, Success Path established, architecture reviews next.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TEAM ══ -->
+    <section class="section sig-team-section" id="sig-team">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Your Dedicated Team</p>
+          <h2>Meet Your Signature Success Team</h2>
+          <p class="section-sub">Five CSMs. Five regions. One mission — making Kraft Heinz successful on Salesforce.</p>
+        </div>
+
+        <div class="sig-team-grid">
+          <div class="sig-team-card sig-team-lead">
+            <div class="sig-team-avatar">CA</div>
+            <div class="sig-team-info">
+              <span class="sig-team-role-badge lead-badge">Global Lead CSM</span>
+              <h4>Carey Adams</h4>
+              <p class="sig-team-region">Global · All Regions</p>
+              <p class="sig-team-desc">Overall program leadership, executive alignment, and strategic direction for the full KH partnership.</p>
             </div>
           </div>
 
-          <!-- KHI & Consumer Care -->
-          <div class="sig-region-card sig-rkhi">
-            <div class="sig-region-left">
-              <div class="sig-region-icon">💡</div>
-              <div class="sig-region-badge-wrap">
-                <span class="sig-region-badge">KHI &amp; Consumer Care</span>
-                <h3>Ingredients &amp;<br/>Consumer Care</h3>
-              </div>
-            </div>
-            <div class="sig-region-right">
-              <div class="sig-region-wins">
-                <div class="sig-win">
-                  <div class="sig-win-tag">KH Ingredients</div>
-                  <p>One of the <strong>most actively engaged Salesforce user groups</strong> at KH — actively consulting with Signature Success to optimize their transition to MCAE.</p>
-                </div>
-                <div class="sig-win">
-                  <div class="sig-win-tag">Consumer Care</div>
-                  <p>Building business value stories and assessing <strong>technical readiness for Agentforce (AI) integrations</strong> — setting up KH for the next wave of innovation.</p>
-                </div>
-              </div>
+          <div class="sig-team-card">
+            <div class="sig-team-avatar">MK</div>
+            <div class="sig-team-info">
+              <span class="sig-team-role-badge amer-badge">AMER CSM</span>
+              <h4>Micaela Kaplan</h4>
+              <p class="sig-team-region">North America · AFH · B2B Commerce · KHI</p>
+              <p class="sig-team-desc">Lead CSM for B2B Commerce and Ingredients, driving the AFH Golden Template and Success Path Reviews.</p>
             </div>
           </div>
 
+          <div class="sig-team-card">
+            <div class="sig-team-avatar">AG</div>
+            <div class="sig-team-info">
+              <span class="sig-team-role-badge latam-badge">LATAM CSM</span>
+              <h4>Abraham Geo Arce</h4>
+              <p class="sig-team-region">Brazil · Mexico · LATAM</p>
+              <p class="sig-team-desc">Driving the Brazil PDF-to-Order POC and Mexico GBS onboarding — building LATAM's Salesforce foundation.</p>
+            </div>
+          </div>
+
+          <div class="sig-team-card">
+            <div class="sig-team-avatar">SD</div>
+            <div class="sig-team-info">
+              <span class="sig-team-role-badge apac-badge">APAC CSM</span>
+              <h4>Subhojyoti Deb</h4>
+              <p class="sig-team-region">Australia · New Zealand</p>
+              <p class="sig-team-desc">Leading ANZ onboarding, proactive monitoring, and release readiness — a comparable success story in motion.</p>
+            </div>
+          </div>
+
+          <div class="sig-team-card">
+            <div class="sig-team-avatar">AC</div>
+            <div class="sig-team-info">
+              <span class="sig-team-role-badge emea-badge">EMEA CSM</span>
+              <h4>Aman Chhabra</h4>
+              <p class="sig-team-region">Europe · Middle East · Africa</p>
+              <p class="sig-team-desc">EMEA coverage supporting CoE governance expansion and beacon market activation across UK and Benelux.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
   </div><!-- /tab-signature-success -->
+
+  <!-- ══ INITIATIVE DRILL-DOWN MODAL ══ -->
+  <div id="sigModal" class="sig-modal-overlay" onclick="sigCloseModal(event)" role="dialog" aria-modal="true">
+    <div class="sig-modal-box" onclick="event.stopPropagation()">
+      <button class="sig-modal-close" onclick="sigCloseModal()">✕</button>
+      <div id="sigModalContent"></div>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -1469,27 +1818,180 @@
         tab.classList.add('active');
         document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        if (tab.dataset.tab === 'signature-success') runCounters();
+        if (tab.dataset.tab === 'signature-success') { runCounters(); runHealthDial(); runProgressBars(); }
       });
     });
 
     // ── Signature Success counter animation ──
     function runCounters() {
-      document.querySelectorAll('.sig-stat-num').forEach(el => {
+      document.querySelectorAll('.sig-hstat-num').forEach(el => {
         const target = parseInt(el.dataset.target, 10);
+        const prefix = el.dataset.prefix || '';
         const suffix = el.dataset.suffix || '';
-        const duration = 1200;
+        const duration = 1400;
         const start = performance.now();
         function update(now) {
           const elapsed = now - start;
           const progress = Math.min(elapsed / duration, 1);
           const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.floor(eased * target) + suffix;
+          el.textContent = prefix + Math.floor(eased * target) + suffix;
           if (progress < 1) requestAnimationFrame(update);
         }
         requestAnimationFrame(update);
       });
     }
+
+    // ── Health score dial animation ──
+    function runHealthDial() {
+      const score = 58; // weighted average of initiative scores
+      const arc = document.getElementById('healthArc');
+      const scoreEl = document.getElementById('healthScore');
+      const gradeEl = document.getElementById('healthGrade');
+      const summaryEl = document.getElementById('healthSummary');
+      const fullArc = 251.2; // full semicircle circumference
+      const duration = 1600;
+      const start = performance.now();
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(eased * score);
+        const offset = fullArc - (fullArc * eased * score / 100);
+        arc.style.strokeDashoffset = offset;
+        scoreEl.textContent = current;
+        if (current < 40) { arc.style.stroke = '#e53935'; gradeEl.textContent = 'At Risk'; }
+        else if (current < 65) { arc.style.stroke = '#f0a500'; gradeEl.textContent = 'Building'; }
+        else if (current < 85) { arc.style.stroke = '#4caf50'; gradeEl.textContent = 'Strong'; }
+        else { arc.style.stroke = '#00bcd4'; gradeEl.textContent = 'Excellent'; }
+        if (progress < 1) requestAnimationFrame(update);
+        else summaryEl.textContent = 'Consumer Care live. CoE funding is the key unlock. Click any initiative for details.';
+      }
+      requestAnimationFrame(update);
+    }
+
+    // ── Animate progress bars ──
+    function runProgressBars() {
+      document.querySelectorAll('.sig-init-progress-fill').forEach(el => {
+        const w = el.dataset.width;
+        setTimeout(() => { el.style.width = w + '%'; }, 200);
+      });
+    }
+
+    // ── Scroll helper ──
+    function sigScrollTo(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ── Modal data ──
+    const sigModalData = {
+      afh: {
+        title: '🛒 B2B Portal &amp; Golden Template',
+        status: 'In Progress', statusClass: 'sig-status-yellow',
+        progress: 55,
+        what: 'Optimize the AFH Salesforce org and validate a reusable Golden Template architecture for B2B portals. This becomes the foundation all other BUs build from.',
+        ondeck: ['Solution Design Review for Golden Template Architecture Validation', 'ADX 201 &amp; ASC004 Salesforce training delivery', 'User adoption reporting and training rollout', 'B2B Commerce portal expansion planning', 'Operator 360 segmentation and Loyalty Management integration'],
+        sf_needs: ['Confirm Solution Design Review date and architecture scope', 'Provide updated architecture diagrams for Golden Template', 'Deliver Salesforce Knowledge implementation'],
+        kh_needs: ['Confirm William Gee &amp; Lorilea Zabadal as JBP owners for ongoing check-ins', 'Prioritize training cohort scheduling with IT team', 'Provide access to existing B2B portal configurations for review']
+      },
+      consumer: {
+        title: '🏆 Consumer Care · Service Cloud + Agentforce',
+        status: 'Live ✓', statusClass: 'sig-status-green',
+        progress: 80,
+        what: 'Service Cloud Voice, Amazon Connect CTI, Omni-Channel, and Experience Cloud are live as of May 1, 2026. Phase 2 (Self-Service via Agentforce) is the next major milestone.',
+        ondeck: ['Deploy Agentforce "Where to Buy" autonomous bot', 'Deploy Agentforce "Recipe Help" autonomous bot', 'MikMak API integration for product discovery', 'Case &amp; Call Summarization with AI', 'Knowledge Index implementation for agent assist'],
+        sf_needs: ['Lead Agentforce bot design and deployment for "Where to Buy" use case', 'Deliver Case Summarization configuration and training', 'Present Phase 2 roadmap at next Steer Co meeting'],
+        kh_needs: ['Greenlight Phase 2 AI roadmap investment', 'Assign Consumer Care internal product owner for Agentforce bots', 'Confirm KPI targets for self-service deflection rates']
+      },
+      anz: {
+        title: '🌏 ANZ · TPM Onboarding &amp; Platform Health',
+        status: 'On Track', statusClass: 'sig-status-green',
+        progress: 70,
+        what: 'Australia TPM onboarding is complete. Proactive monitoring (ProM) and Key Event Management are live. The next phase is deepening technical health and expanding the Success Path.',
+        ondeck: ['Annual Technical Health Review (ATHR) for ANZ org', 'Architecture Design Review', 'Summer \'26 Release Readiness deep-dive', 'Expert Coaching for regional team', 'Success Path Review completion and readout'],
+        sf_needs: ['Schedule and deliver ANZ ATHR', 'Run Architecture Design Review with local team', 'Confirm Summer \'26 release readiness session dates'],
+        kh_needs: ['Ensure IT team availability for ATHR and coaching sessions', 'Confirm which ANZ use cases to prioritize for next phase', 'Provide feedback on Success Path goals for Q3']
+      },
+      brazil: {
+        title: '🇧🇷 Brazil · Agentforce POC &amp; Ops Roadmap',
+        status: 'In Progress', statusClass: 'sig-status-yellow',
+        progress: 45,
+        what: 'A strong cadence is established with the Brazil team. 250K idle Agentforce credits are ready to activate for a PDF-to-Order POC. JBP is in progress with beacon market designation.',
+        ondeck: ['PDF-to-Order Agentforce POC design and build', 'WhatsApp integration pilot scoping', 'JBP finalization for Brazil as a beacon market', 'Signature onboarding motion for Brazil org', 'CoE alignment with Brazil team'],
+        sf_needs: ['Lead PDF-to-Order POC design workshop', 'Provide WhatsApp integration architecture guidance', 'Finalize JBP document with Brazil stakeholders'],
+        kh_needs: ['Greenlight use of 250K idle credits for PDF-to-Order POC', 'Confirm Brazil IT stakeholders as JBP owners', 'Establish Brazil as official beacon market with executive backing']
+      },
+      mexico: {
+        title: '🇲🇽 Mexico · GBS Hub &amp; AI North Star',
+        status: 'Early Stage', statusClass: 'sig-status-yellow',
+        progress: 30,
+        what: 'Signature onboarding launched April 27 for Delimex de Mexico. A 5-pillar AI-Enabled North Star vision has been defined. The GBS Hub relationship is stabilizing.',
+        ondeck: ['Complete Signature onboarding for Mexico org', 'Define and document 5-pillar AI North Star vision', 'Stabilize GBS Hub operating model', 'Context Discovery Review with Mexico stakeholders', 'Begin Success Path creation'],
+        sf_needs: ['Complete onboarding delivery for Mexico org', 'Present 5-pillar AI North Star in executive session', 'Run Context Discovery Review and Success Path workshop'],
+        kh_needs: ['Assign a Mexico IT sponsor for the GBS relationship', 'Confirm which of the 5 AI pillars to prioritize in FY27', 'Provide access to Mexico org configuration for discovery']
+      },
+      coe: {
+        title: '🏛️ Global Center of Excellence (CoE)',
+        status: 'Needs Funding', statusClass: 'sig-status-red',
+        progress: 20,
+        what: 'A CoE Governance Model has been defined and beacon markets identified (Brazil, Canada, UK, Mexico/NEA/Japan). The TPM CoE (Gina, funded) is in-flight. Full CoE funding is the critical unlock.',
+        ondeck: ['Secure executive sponsorship and budget approval for CoE', 'Stand up governance framework across all KH Salesforce orgs', 'Mandate OOTB implementations for 2026 rollouts', 'Establish clear CoE framework for Signature Success across all BUs', 'Scale TPM program to all beacon markets'],
+        sf_needs: ['Provide Operating Model input and framework templates', 'Present CoE business case to KH leadership', 'Align Signature delivery motion to funded CoE structure'],
+        kh_needs: ['CRITICAL: Fund the CoE Governance model', 'Assign executive sponsor with authority over all BU Salesforce orgs', 'Confirm beacon market prioritization list and timeline', 'Provide Operating Model input to align Salesforce to KH ways of working']
+      }
+    };
+
+    // ── Open modal ──
+    function sigOpenModal(key) {
+      const d = sigModalData[key];
+      if (!d) return;
+      const pct = d.progress;
+      const color = pct >= 70 ? '#4caf50' : pct >= 40 ? '#f0a500' : '#e53935';
+      const html = `
+        <div class="sig-md-header">
+          <h3>${d.title}</h3>
+          <span class="sig-init-status ${d.statusClass}" style="margin-top:6px">${d.status}</span>
+        </div>
+        <div class="sig-md-progress-row">
+          <div class="sig-md-progress-bar"><div style="width:${pct}%;background:${color};height:100%;border-radius:4px;transition:width 0.8s ease"></div></div>
+          <span style="font-weight:700;color:${color}">${pct}%</span>
+        </div>
+        <div class="sig-md-section">
+          <h4>What This Initiative Is</h4>
+          <p>${d.what}</p>
+        </div>
+        <div class="sig-md-section">
+          <h4>🔜 What's On Deck</h4>
+          <ul>${d.ondeck.map(i=>`<li>${i}</li>`).join('')}</ul>
+        </div>
+        <div class="sig-md-two-col">
+          <div class="sig-md-col sf-col">
+            <h4>☁️ Salesforce Will</h4>
+            <ul>${d.sf_needs.map(i=>`<li>${i}</li>`).join('')}</ul>
+          </div>
+          <div class="sig-md-col kh-col">
+            <h4>🧀 Kraft Heinz Needs To</h4>
+            <ul>${d.kh_needs.map(i=>`<li>${i}</li>`).join('')}</ul>
+          </div>
+        </div>
+      `;
+      document.getElementById('sigModalContent').innerHTML = html;
+      document.getElementById('sigModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+      // Animate progress bar inside modal
+      setTimeout(() => {
+        const bar = document.querySelector('#sigModalContent .sig-md-progress-bar div');
+        if (bar) bar.style.width = pct + '%';
+      }, 50);
+    }
+
+    function sigCloseModal(e) {
+      if (!e || e.target === document.getElementById('sigModal')) {
+        document.getElementById('sigModal').classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') sigCloseModal(); });
 
     // ── Collapsible org tree toggles ──
     document.querySelectorAll('.ct-toggle').forEach(btn => {
